@@ -2,7 +2,7 @@
 
 Kirişli döşemeler için TS 500 ve TBDY 2018'e göre moment ve donatı hesabı yapan web uygulaması.
 
-**Geliştiren: Tolga Yilmaz**
+**Geliştiren: Tolga Yılmaz**
 
 ## Çalıştır
 
@@ -14,4 +14,4 @@ Kurulum gerekmez, tarayıcıda çalışır.
 
 ## Lisans
 
-© 2026 Tolga Yilmaz. Tüm hakları saklıdır. Ayrıntılar: [LICENSE](../LICENSE).
+© 2026 Tolga Yılmaz. Tüm hakları saklıdır. Ayrıntılar: [LICENSE](../LICENSE).
