@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Döşeme Moment ve Donatı Hesabı – TS 500</title>
+  <meta name="description" content="Kirişli döşemelerde TS 500 ve TBDY 2018'e göre moment ve donatı hesabı.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2317242e'/%3E%3Cpath d='M5 11Q16 33 27 11Z' fill='%236ea8ff'/%3E%3Cpath d='M5 11h22' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Döşeme moment ve donatı hesabı</h1>
+      <p>Kirişli döşeme, TS 500 ve TBDY 2018</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="btn-link">Bağlantıyı kopyala</button>
+      <button type="button" id="btn-print">Yazdır</button>
+      <button type="button" id="btn-csv" class="primary">CSV indir</button>
+    </div>
+  </header>
+
+  <main>
+    <form class="inputs" id="form" autocomplete="off" novalidate>
+      <h2>Girdiler</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="lx">Lx, aks</label>
+          <div class="box"><input id="lx" inputmode="decimal" aria-describedby="lx-err"><span>m</span></div>
+          <p class="err" id="lx-err"></p>
+        </div>
+        <div class="field">
+          <label for="ly">Ly, aks</label>
+          <div class="box"><input id="ly" inputmode="decimal" aria-describedby="ly-err"><span>m</span></div>
+          <p class="err" id="ly-err"></p>
+        </div>
+        <div class="field">
+          <label for="lxn">Lx net</label>
+          <div class="box"><input id="lxn" inputmode="decimal" aria-describedby="lxn-err"><span>m</span></div>
+          <p class="err" id="lxn-err"></p>
+        </div>
+        <div class="field">
+          <label for="lyn">Ly net</label>
+          <div class="box"><input id="lyn" inputmode="decimal" aria-describedby="lyn-err"><span>m</span></div>
+          <p class="err" id="lyn-err"></p>
+        </div>
+        <div class="field wide">
+          <label for="pd">Tasarım yükü Pd</label>
+          <div class="box"><input id="pd" inputmode="decimal" aria-describedby="pd-err"><span>kN/m²</span></div>
+          <p class="err" id="pd-err"></p>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Döşeme tipi</legend>
+        <div class="types" id="types"></div>
+      </fieldset>
+    </form>
+
+    <section class="plan" aria-labelledby="plan-h">
+      <h2 id="plan-h">Plan</h2>
+      <svg id="plan" viewBox="0 0 480 400" role="group" aria-label="Döşeme planı ve kenar koşulları"></svg>
+      <p class="type-name" id="type-name" aria-live="polite"></p>
+      <p class="hint">Taralı kenar süreklidir. Değiştirmek için planda kenara tıklayın.</p>
+    </section>
+
+    <section class="results" aria-labelledby="res-h">
+      <h2 id="res-h">Momentler <small>kNm/m</small></h2>
+      <div id="warning" class="info" role="status" hidden></div>
+      <div id="diagrams" class="diagrams"></div>
+      <p class="note" id="diagram-note">Diyagramlar şematiktir: eğri, mesnet ve açıklık değerlerinden geçer; en büyük açıklık momentinin gerçek yeri sınır koşuluna göre ortadan kayabilir. Süreksiz kenarda sıfır çizilir; seçilen dönme engeline göre o kenardaki üst donatı momenti donatı tablosundadır.</p>
+    </section>
+
+    <section class="rebar" aria-labelledby="rebar-h">
+      <h2 id="rebar-h">Kalınlık ve donatı</h2>
+      <form class="fields" id="rebar-form" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="h">Kalınlık h</label>
+          <div class="box"><input id="h" inputmode="decimal" aria-describedby="h-err"><span>mm</span></div>
+          <p class="err" id="h-err"></p>
+        </div>
+        <div class="field">
+          <label for="cover">Net beton örtüsü</label>
+          <div class="box"><input id="cover" inputmode="decimal" aria-describedby="cover-err"><span>mm</span></div>
+          <p class="err" id="cover-err"></p>
+        </div>
+        <div class="field"><label for="concrete">Beton</label><div class="box"><select id="concrete"></select></div></div>
+        <div class="field"><label for="steel">Çelik</label><div class="box"><select id="steel"></select></div></div>
+        <div class="field"><label for="bar">Çubuk çapı</label><div class="box"><select id="bar"></select></div></div>
+        <div class="field"><label for="edgeRatio">Süreksiz kenar</label><div class="box"><select id="edgeRatio"></select></div></div>
+      </form>
+      <div id="thickness"></div>
+      <div id="rebar-out"></div>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-h">
+      <h2 id="steps-h">Hesap özeti</h2>
+      <div id="steps"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Yöntem, açıklıkları birbirinden fazla farklı olmayan döşemeler içindir (TS 500 11.4.3). Ön boyutlandırma ve kontrol amaçlıdır; sonuçları projede kullanmadan önce doğrulayın.</p>
+    <p>Dayanak: TS 500 (Şubat 2000) ve Türkiye Bina Deprem Yönetmeliği 2018. m &gt; 2 için eşdeğer kiriş yaklaşımı: Ahmet Topçu, Betonarme 2 ders notu, s. 183.</p>
+    <p>© 2026 Tolga Yılmaz, Konya Teknik Üniversitesi. Tüm hakları saklıdır. Bu sayfa ücretsiz kullanılabilir; kaynak kod izinsiz kopyalanamaz (<a href="https://github.com/drtolgayilmaz/doseme-moment/blob/main/LICENSE" target="_blank" rel="noopener">lisans</a>).</p>
+  </footer>
+  <div id="toast" role="status"></div>
+
+  <noscript>Bu hesaplayıcı JavaScript gerektirir.</noscript>
+  <script src="assets/core.js"></script>
+  <script src="assets/rebar.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
